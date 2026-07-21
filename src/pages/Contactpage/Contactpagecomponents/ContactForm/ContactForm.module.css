@@ -1,0 +1,70 @@
+.container {
+  display: flex;
+  max-width: 800px;
+  margin: 0 auto;
+  gap: 20px;
+}
+
+.top_btn {
+  display: flex;
+  gap: 32px;
+  height: 23px;
+}
+
+.formsection {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 50%;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.mainform {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  position: relative;
+  margin-top: 12px;
+}
+
+.mainform label {
+  position: absolute;
+  top: -10px;
+  left: 10px;
+  background-color: white;
+  font-size: 14px;
+  padding: 0 5px;
+}
+
+.mainform input,
+.mainform textarea {
+  width: 100%;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+.mainform textarea {
+  resize: none;
+}
+
+.error {
+  color: red;
+  font-size: 13px;
+  margin-top: 4px;
+  margin-bottom: 0;
+}
+
+.images img {
+  max-width: 100%;
+  height: auto;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

@@ -1,0 +1,74 @@
+.navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 40px;
+}
+
+.navigation ul {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
+
+.link {
+  text-decoration: none;
+  color: black;
+  font-weight: 500;
+}
+
+
+  .button {
+  display: inline-block;
+  background-color: red;
+  color: white;
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-family: "Poppins", sans-serif;
+  font-size: 16px;
+  border: 1px solid red;
+}
+
+.button:hover {
+  transform: scale(1.02);
+}
+
+
+
+.mainsection {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+ 
+}
+
+.part1 {
+  width: 50%;
+}
+
+.part1 h1 {
+  font-size: 55px;
+  margin-bottom: 20px;
+}
+
+.part1 p {
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.part2 {
+  width: 50%;
+  text-align: center;
+}
+
+.part2 img {
+  width: 400px;
+  max-width: 100%;
+}
+
+footer {
+  text-align: center;
+  padding: 20px;
+  margin-top: 40px;
+}

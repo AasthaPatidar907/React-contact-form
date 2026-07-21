@@ -1,16 +1,21 @@
-import "./App.css";
-import ContactForm from "./components/ContactForm/ContactForm";
-import ContactHeader from "./components/ContactHeader/ContactHeader";
-import Navigation from "./components/Navigation/Navigation";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Home from "./pages/Homepage/homepage";
+import Contact from "./pages/Contactpage/contactpage";
+import Login from "./pages/Loginpage/login";
+import Register from "./pages/Registerpage/registerpage";
+import About from "./pages/Contactpage/Aboutpage/about";
 function App() {
   return (
-    <div>
-     
-     <Navigation/>
-     <ContactHeader/>
-     <ContactForm/>
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Home/>} />
+        <Route path="/contact" element={<Contact/>} />
+        <Route path='/login' element={<Login/>}/>
+        <Route path='/register' element={<Register/>}/>
+        <Route path='/about' element={<About/>}/>
+      </Routes>
+    </BrowserRouter>
   );
 }
 
-export default App
+export default App;
