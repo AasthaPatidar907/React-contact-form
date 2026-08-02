@@ -2,6 +2,7 @@ import styles from "./register.module.css";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { FiEye, FiEyeOff } from "react-icons/fi";
+import axios from "axios";
 
 const Register = () => {
   const [name, setName] = useState("");
@@ -114,7 +115,7 @@ const Register = () => {
     setErrors(newErrors);
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     const newErrors = validateForm(
@@ -130,12 +131,27 @@ const Register = () => {
       return;
     }
 
-    console.log("Form Submitted Successfully");
+    try {
+  const response = await axios.post(
+    "http://localhost:5000/api/auth/register",
+    {
+      name,
+      email,
+      password,
+    }
+  );
 
-    console.log(name);
-    console.log(email);
-    console.log(password);
-    console.log(confirmPassword);
+  alert(response.data.message);
+
+  setName("");
+  setEmail("");
+  setPassword("");
+  setConfirmPassword("");
+  setErrors({});
+
+} catch (error) {
+  alert(error.response.data.message);
+}
 
     setName("");
     setEmail("");

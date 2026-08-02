@@ -1,21 +1,22 @@
 import styles from "./login.module.css";
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { FiEye, FiEyeOff } from "react-icons/fi";
+import axios from "axios";
 
 const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [errors, setErrors] = useState({});
-
+const navigate = useNavigate();
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   const isFormValid =
     emailRegex.test(email.trim()) &&
     password.trim() !== "";
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     const newErrors = {};
@@ -33,9 +34,32 @@ const Login = () => {
     setErrors(newErrors);
 
     if (Object.keys(newErrors).length === 0) {
-      console.log("Login Successful");
-      console.log(email);
-      console.log(password);
+      try {
+  const response = await axios.post(
+    "http://localhost:5000/api/auth/login",
+    {
+      email,
+      password,
+    }
+  );
+
+  alert(response.data.message);
+
+  localStorage.setItem(
+    "token",
+    response.data.token
+  );
+
+  localStorage.setItem(
+    "user",
+    JSON.stringify(response.data.user)
+  );
+
+  navigate("/");
+
+} catch (error) {
+  alert(error.response.data.message);
+}
     }
   };
 
